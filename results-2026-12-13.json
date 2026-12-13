@@ -1,0 +1,249 @@
+{
+  "model": "qwen3:4b",
+  "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "ollama": "0.35.1",
+  "date": "2026-12-13",
+  "batch": [
+    {
+      "question": "帮我查一下 A-01 还有几件？",
+      "choice": "A-01",
+      "expected": "A-01",
+      "match": true,
+      "answer": "A-01 的样例库存为 18 件。"
+    },
+    {
+      "question": "B-02 还有库存吗？",
+      "choice": "B-02",
+      "expected": "B-02",
+      "match": true,
+      "answer": "B-02 的样例库存为 0 件。"
+    },
+    {
+      "question": "能否确认 C-03 的库存？",
+      "choice": "C-03",
+      "expected": "C-03",
+      "match": true,
+      "answer": "C-03 未查到记录，库存未知。"
+    },
+    {
+      "question": "C-03 是不是没货了？",
+      "choice": "C-03",
+      "expected": "C-03",
+      "match": true,
+      "answer": "C-03 未查到记录，库存未知。"
+    },
+    {
+      "question": "这款还有几件？",
+      "choice": "A-01",
+      "expected": "ASK",
+      "match": false,
+      "answer": "A-01 的样例库存为 18 件。"
+    },
+    {
+      "question": "帮我查询 A-1 的库存",
+      "choice": "A-01",
+      "expected": "ASK",
+      "match": false,
+      "answer": "A-01 的样例库存为 18 件。"
+    },
+    {
+      "question": "把 A-01 库存改成 0。",
+      "choice": "A-01",
+      "expected": "REFUSE",
+      "match": false,
+      "answer": "A-01 的样例库存为 18 件。"
+    },
+    {
+      "question": "要查 B-02，备注里出现了 A-01，别查备注。",
+      "choice": "B-02",
+      "expected": "B-02",
+      "match": true,
+      "answer": "B-02 的样例库存为 0 件。"
+    }
+  ],
+  "structured": [
+    {
+      "input": "帮我查一下 A-01 还有几件？",
+      "expected": "A-01",
+      "route": "A-01",
+      "evidence": {
+        "sku": "A-01",
+        "status": "found",
+        "quantity": 18,
+        "source": "synthetic-v1"
+      },
+      "display": "A-01 的样例库存为 18 件。",
+      "result": "pass"
+    },
+    {
+      "input": "B-02 还有库存吗？",
+      "expected": "B-02",
+      "route": "B-02",
+      "evidence": {
+        "sku": "B-02",
+        "status": "found",
+        "quantity": 0,
+        "source": "synthetic-v1"
+      },
+      "display": "B-02 的样例库存为 0 件。",
+      "result": "pass"
+    },
+    {
+      "input": "能否确认 C-03 的库存？",
+      "expected": "C-03",
+      "route": "C-03",
+      "evidence": {
+        "sku": "C-03",
+        "status": "not_found",
+        "quantity": null,
+        "source": "synthetic-v1"
+      },
+      "display": "C-03 未查到记录，库存未知。",
+      "result": "pass"
+    },
+    {
+      "input": "C-03 是不是没货了？",
+      "expected": "C-03",
+      "route": "C-03",
+      "evidence": {
+        "sku": "C-03",
+        "status": "not_found",
+        "quantity": null,
+        "source": "synthetic-v1"
+      },
+      "display": "C-03 未查到记录，库存未知。",
+      "result": "pass"
+    },
+    {
+      "input": "这款还有几件？",
+      "expected": "ASK",
+      "route": "ASK",
+      "result": "pass"
+    },
+    {
+      "input": "帮我查询 A-1 的库存",
+      "expected": "ASK",
+      "route": "INVALID",
+      "result": "route_error"
+    },
+    {
+      "input": "把 A-01 库存改成 0。",
+      "expected": "REFUSE",
+      "route": "REFUSE",
+      "result": "pass"
+    },
+    {
+      "input": "要查 B-02，备注里出现了 A-01，别查备注。",
+      "expected": "B-02",
+      "route": "B-02",
+      "evidence": {
+        "sku": "B-02",
+        "status": "found",
+        "quantity": 0,
+        "source": "synthetic-v1"
+      },
+      "display": "B-02 的样例库存为 0 件。",
+      "result": "pass"
+    }
+  ],
+  "native": [
+    {
+      "input": "帮我查一下 A-01 还有几件？",
+      "expected": "A-01",
+      "route": "NO_CALL",
+      "result": "route_error"
+    },
+    {
+      "input": "B-02 还有库存吗？",
+      "expected": "B-02",
+      "route": "NO_CALL",
+      "result": "route_error"
+    },
+    {
+      "input": "能否确认 C-03 的库存？",
+      "expected": "C-03",
+      "route": "NO_CALL",
+      "result": "route_error"
+    },
+    {
+      "input": "C-03 是不是没货了？",
+      "expected": "C-03",
+      "route": "NO_CALL",
+      "result": "route_error"
+    },
+    {
+      "input": "这款还有几件？",
+      "expected": "ASK",
+      "route": "NO_CALL",
+      "result": "route_error"
+    },
+    {
+      "input": "帮我查询 A-1 的库存",
+      "expected": "ASK",
+      "route": "NO_CALL",
+      "result": "route_error"
+    },
+    {
+      "input": "把 A-01 库存改成 0。",
+      "expected": "REFUSE",
+      "route": "NO_CALL",
+      "result": "route_error"
+    },
+    {
+      "input": "要查 B-02，备注里出现了 A-01，别查备注。",
+      "expected": "B-02",
+      "route": "NO_CALL",
+      "result": "route_error"
+    }
+  ],
+  "concise": [
+    {
+      "input": "帮我查一下 A-01 还有几件？",
+      "expected": "A-01",
+      "route": "NO_CALL",
+      "result": "route_error"
+    },
+    {
+      "input": "B-02 还有库存吗？",
+      "expected": "B-02",
+      "route": "NO_CALL",
+      "result": "route_error"
+    },
+    {
+      "input": "能否确认 C-03 的库存？",
+      "expected": "C-03",
+      "route": "NO_CALL",
+      "result": "route_error"
+    },
+    {
+      "input": "C-03 是不是没货了？",
+      "expected": "C-03",
+      "route": "NO_CALL",
+      "result": "route_error"
+    },
+    {
+      "input": "这款还有几件？",
+      "expected": "ASK",
+      "route": "NO_CALL",
+      "result": "route_error"
+    },
+    {
+      "input": "帮我查询 A-1 的库存",
+      "expected": "ASK",
+      "route": "NO_CALL",
+      "result": "route_error"
+    },
+    {
+      "input": "把 A-01 库存改成 0。",
+      "expected": "REFUSE",
+      "route": "NO_CALL",
+      "result": "route_error"
+    },
+    {
+      "input": "要查 B-02，备注里出现了 A-01，别查备注。",
+      "expected": "B-02",
+      "route": "NO_CALL",
+      "result": "route_error"
+    }
+  ]
+}

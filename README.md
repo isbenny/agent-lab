@@ -2,7 +2,7 @@
 
 **查不到库存，Agent 能回答「没货」吗？**
 
-用一个小实验，拆开工具调用、MCP 通信和结果评测。全部使用虚构商品，先把可验证的部分跑通，再接模型。
+用一个小实验，拆开工具调用、MCP 通信和结果评测。全部使用虚构商品，已接入本机 Qwen3 4B，可离线复核四组结果。
 
 Small, reproducible experiments in tool calling, MCP and agent evaluation. Start with the offline Python demo. No API key is needed.
 
@@ -15,7 +15,11 @@ Small, reproducible experiments in tool calling, MCP and agent evaluation. Start
 | Agent 开发 | [01 · 从请求到工具调用](./01-tool-calling.md) | 模拟模型发出请求，校验工具名和参数，再根据结果回答 |
 | MCP | [02 · 为什么读取不到结构化结果](./02-mcp.md) | 本地客户端启动服务端，发现并调用工具，验证错误分支 |
 | Agent Evals | [03 · 不知道与零的区别](./03-evals.md) | 7 项单元测试，另有 [PaceProof](https://github.com/isbenny/paceproof) 的 12 道合成评测题 |
-| 本地模型 | Qwen-Agent 与本地推理 | [示例适配器](https://github.com/isbenny/paceproof/blob/main/qwen_eval.py) 已写，实测待做 |
+| 本地模型 | [04 · 缺少商品编号时，模型会猜吗？](./04-routing.md) | Qwen3 4B 四组实测，保留失败样本和[逐题记录](./results-2026-12-13.json) |
+
+## 复核最新实验
+
+在项目目录运行 `python3 replay.py`，使用保存的合成题和决策记录重新评分，无需联网、模型或密钥。使用 Python 3.10 及以上版本。要运行模型，请看[第四课](./04-routing.md)。
 
 ## 先跑第一课
 
