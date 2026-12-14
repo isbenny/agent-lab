@@ -16,8 +16,9 @@ Small, reproducible experiments in tool calling, MCP and agent evaluation. Start
 | MCP | [02 · 为什么读取不到结构化结果](./02-mcp.md) | 本地客户端启动服务端，发现并调用工具，验证错误分支 |
 | Agent Evals | [03 · 不知道与零的区别](./03-evals.md) | 7 项单元测试，另有 [PaceProof](https://github.com/isbenny/paceproof) 的 12 道合成评测题 |
 | 本地模型 | [04 · 缺少商品编号时，模型会猜吗？](./04-routing.md) | Qwen3 4B 四组实测，保留失败样本和[逐题记录](./results-2026-12-13.json) |
+| 内容工具 | [05 · 数字一样，内容就对了吗？](05-content-checks.md) | 浏览器和 Agent 共用校对逻辑，保留一个不会被发现的反例 |
 
-## 复核最新实验
+## 复核库存实验
 
 在项目目录运行 `python3 replay.py`，使用保存的合成题和决策记录重新评分，无需联网、模型或密钥。使用 Python 3.10 及以上版本。要运行模型，请看[第四课](./04-routing.md)。
 
