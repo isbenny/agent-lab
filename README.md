@@ -17,6 +17,7 @@ Small, reproducible experiments in tool calling, MCP and agent evaluation. Start
 | Agent Evals | [03 · 不知道与零的区别](./03-evals.md) | 7 项单元测试，另有 [PaceProof](https://github.com/isbenny/paceproof) 的 12 道合成评测题 |
 | 本地模型 | [04 · 缺少商品编号时，模型会猜吗？](./04-routing.md) | Qwen3 4B 四组实测，保留失败样本和[逐题记录](./results-2026-12-13.json) |
 | 内容工具 | [05 · 数字一样，内容就对了吗？](05-content-checks.md) | 浏览器和 Agent 共用校对逻辑，保留一个不会被发现的反例 |
+| 企业 AI 试点 | [06 · 流程省人工，就该买服务器吗？](06-pilot.md) | 用虚构工单验证人工复核，再把流程收益与算力替代分开计算 |
 
 ## 复核库存实验
 
